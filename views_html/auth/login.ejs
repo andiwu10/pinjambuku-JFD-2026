@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Peminjaman &amp; Pengembalian Barang</title>
+    <link rel="stylesheet" href="/bootstrap-5.3.9-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/fontawesome/css/all.css">
+    <link rel="stylesheet" href="/sign-in.css">
+    <script src="/bootstrap-5.3.9-dist/js/bootstrap.js"></script>
+    <script src="/fontawesome/js/all.js"></script>
+</head>
+<body class="d-flex align-items-center py-4 bg-body-tertiary">
+    <main class="form-signin w-100 m-auto">
+        <form action="/auth/proses-login" method="POST">
+            <div class="text-center mb-3">
+                <i class="fa-solid fa-boxes-stacked fa-2x text-primary mb-2"></i>
+                <h1 class="h4 fw-normal mb-1">Login PERPUSku</h1>
+                <p class="text-muted small mb-0">Peminjaman &amp; Pengembalian Buku</p>
+            </div>
+
+            <% if (req.query.notif) { %>
+                <%
+                    let alert_type = req.query.alert || 'warning';
+                    let notif_icon = 'fa-info-circle';
+                    switch (alert_type) {
+                        case 'success':
+                            notif_icon = 'fa-circle-check';
+                            break;
+                        case 'warning':
+                            notif_icon = 'fa-exclamation';
+                            break;
+                        case 'danger':
+                            notif_icon = 'fa-exclamation-triangle';
+                            break;
+                        case 'info':
+                            notif_icon = 'fa-info-circle';
+                            break;
+                    }
+                %>
+                <div class="alert alert-<%= alert_type %> alert-dismissible fade show py-2 small" role="alert">
+                    <i class="fa-solid <%= notif_icon %> me-1"></i>
+                    <%= req.query.notif %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <% } %>
+
+            <div class="form-floating mb-2">
+                <input
+                    type="text"
+                    class="form-control"
+                    id="form_username"
+                    name="form_username"
+                    placeholder="username"
+                    required
+                    autofocus
+                >
+                <label for="form_username">Username</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input
+                    type="password"
+                    class="form-control"
+                    id="form_password"
+                    name="form_password"
+                    placeholder="Password"
+                    required
+                >
+                <label for="form_password">Password</label>
+            </div>
+
+            <button class="btn btn-primary w-100 py-2" type="submit">
+                <i class="fa-solid fa-right-to-bracket me-1"></i> Masuk
+            </button>
+        </form>
+    </main>
+</body>
+</html>

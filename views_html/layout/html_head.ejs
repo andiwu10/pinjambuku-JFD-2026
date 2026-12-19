@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/bootstrap-5.3.9-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/fontawesome/css/all.css">
+    <script src="/bootstrap-5.3.9-dist/js/bootstrap.js"></script>
+    <script src="/fontawesome/js/all.js"></script>
+</head>
+<body>
+    <%- include('header') %>
+    <div class="container-fluid">
+        <div class="row">
+            <%- include('side-menu') %>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 pt-3">
+                <% if (req.query.notif) { %>
+                    <%
+                        let notif_icon = 'fa-info'
+                        switch (req.query.alert) {
+                            case 'success':
+                                notif_icon = 'fa-circle-check'
+                                break;
+                            case 'warning':
+                                notif_icon = 'fa-exclamation'
+                                break;
+                            case 'danger':
+                                notif_icon = 'fa-exclamation-triangle'
+                                break;
+                            case 'info':
+                                notif_icon = 'fa-info-circle'
+                                break;
+                        }
+                    %>
+                    <div class="alert alert-<%= req.query.alert %> alert-dismissible fade show" role="alert">
+                    <i class="fa-solid <%= notif_icon %>"></i> <%= req.query.notif %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <% } %>

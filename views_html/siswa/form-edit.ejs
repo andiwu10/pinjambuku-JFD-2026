@@ -1,0 +1,36 @@
+<%- include('../layout/html_head') %>
+
+<div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Edit Siswa</h1>
+    <a href="/siswa" class="btn btn-sm btn-secondary">Kembali</a>
+</div>
+
+<form action="/siswa/proses-update/<%= siswa.id %>" method="POST" class="col-md-6">
+    <div class="mb-3">
+        <label class="form-label">NIS</label>
+        <input type="text" name="form_nis" class="form-control" value="<%= siswa.nis %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nama Siswa</label>
+        <input type="text" name="form_nama_siswa" class="form-control" value="<%= siswa.nama_siswa %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Kelas</label>
+        <input type="text" name="form_kelas" class="form-control" value="<%= siswa.kelas %>" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">No. HP</label>
+        <input type="text" name="form_no_hp" class="form-control" inputmode="numeric" maxlength="15" pattern="[0-9]*" value="<%= typeof siswa !== 'undefined' && siswa.no_hp ? siswa.no_hp : '' %>"
+        oninvalid="this.setCustomValidity('No. HP harus diisi dengan format angka')"
+        oninput="this.setCustomValidity('')" >
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <% if (req.query.notif) { %>
+    <div class="alert alert-<%= req.query.alert || 'warning' %> alert-dismissible fade show col-md-6" role="alert">
+        <%= req.query.notif %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+</form>
+
+<%- include('../layout/html_foot') %>

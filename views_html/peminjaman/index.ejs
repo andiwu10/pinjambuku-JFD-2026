@@ -1,0 +1,126 @@
+<%- include('../layout/html_head') %>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Peminjaman & Pengembalian Buku</h1>
+</div>
+
+<% if (req.query.notif) { %>
+    <div class="alert alert-<%= req.query.alert || 'info' %> alert-dismissible fade show" role="alert">
+        <%= req.query.notif %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<div class="card mb-4">
+    <div class="card-header fw-bold">Form Pinjam Buku</div>
+    <div class="card-body">
+        <form action="/peminjaman/proses-pinjam" method="POST" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Siswa</label>
+                <select name="form_siswa_id" class="form-select" required>
+                    <option value="">-- Pilih Siswa --</option>
+                    <% for (const i in siswa) { %>
+                        <option value="<%= siswa[i].id %>">
+                            <%= siswa[i].nis %> - <%= siswa[i].nama_siswa %> (<%= siswa[i].kelas %>)
+                        </option>
+                    <% } %>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Buku</label>
+                <select name="form_buku_id" class="form-select" required>
+                    <option value="">-- Pilih Buku --</option>
+                    <% for (const i in buku) { %>
+                        <option value="<%= buku[i].id %>">
+                            <%= buku[i].kode_buku %> - <%= buku[i].judul_buku %> (Stok: <%= buku[i].stok %>)
+                        </option>
+                    <% } %>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Jumlah</label>
+                <input type="number" name="form_jumlah" class="form-control" min="1" value="1" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Tgl Pinjam</label>
+                <input type="date" name="form_tanggal_pinjam" class="form-control"
+                       value="<%= moment().format('YYYY-MM-DD') %>" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Jatuh Tempo</label>
+                <input type="date" name="form_tanggal_jatuh_tempo" class="form-control"
+                       value="<%= moment().add(7, 'days').format('YYYY-MM-DD') %>" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Catatan (Opsional)</label>
+                <input type="text" name="form_catatan" class="form-control" placeholder="Misal: untuk tugas bahasa">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Catat Peminjaman</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Kode</th>
+                <th>Siswa</th>
+                <th>Buku</th>
+                <th>Jumlah</th>
+                <th>Tgl Pinjam</th>
+                <th>Jatuh Tempo</th>
+                <th>Tgl Kembali</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (transaksi.length === 0) { %>
+                <tr>
+                    <td colspan="9" class="text-center text-muted">Belum ada transaksi peminjaman.</td>
+                </tr>
+            <% } %>
+            <% for (const i in transaksi) { %>
+                <tr>
+                    <td><%= transaksi[i].kode_transaksi %></td>
+                    <td><%= transaksi[i].nama_siswa %> (<%= transaksi[i].kelas %>)</td>
+                    <td><%= transaksi[i].judul_buku %></td>
+                    <td><%= transaksi[i].jumlah %></td>
+                    <td><%= moment(transaksi[i].tanggal_pinjam).format('DD/MM/YYYY') %></td>
+                    <td><%= moment(transaksi[i].tanggal_jatuh_tempo).format('DD/MM/YYYY') %></td>
+                    <td>
+                        <% if (transaksi[i].tanggal_kembali) { %>
+                            <%= moment(transaksi[i].tanggal_kembali).format('DD/MM/YYYY') %>
+                        <% } else { %>
+                            -
+                        <% } %>
+                    </td>
+                    <td>
+                        <% if (transaksi[i].status === 'Dipinjam') { %>
+                            <span class="badge bg-warning text-dark">Dipinjam</span>
+                        <% } else { %>
+                            <span class="badge bg-success">Dikembalikan</span>
+                        <% } %>
+                    </td>
+                    <td>
+                        <% if (transaksi[i].status === 'Dipinjam') { %>
+                            <form action="/peminjaman/proses-kembali/<%= transaksi[i].id %>" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success"
+                                        onclick="return confirm('Konfirmasi pengembalian buku ini?')">
+                                    Kembalikan
+                                </button>
+                            </form>
+                        <% } else { %>
+                            <span class="text-muted small">Selesai</span>
+                        <% } %>
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../layout/html_foot') %>
