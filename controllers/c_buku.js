@@ -33,6 +33,15 @@ module.exports = {
 
     proses_insert: async (req, res) => {
         try {
+            let stok = Number(req.body.form_stok);
+            if (isNaN(stok) || stok < 1) {
+            let pesan = encodeURIComponent('Stok buku minimal 1 dan tidak boleh 0.');
+            let tujuan = req.params.id ? `/buku/edit/${req.params.id}` : '/buku/tambah';
+            return res.redirect(`${tujuan}?notif=${pesan}&alert=warning`);
+            }
+
+
+
             let simpan = await m_buku.insert(req);
             if (!simpan || simpan.affectedRows === 0) {
                 let pesan = encodeURIComponent('Gagal menyimpan data buku');
@@ -76,6 +85,14 @@ module.exports = {
 
     proses_update: async (req, res) => {
         try {
+            let stok = Number(req.body.form_stok);
+            if (isNaN(stok) || stok < 1) {
+            let pesan = encodeURIComponent('Stok buku minimal 1 dan tidak boleh 0.');
+            let tujuan = req.params.id ? `/buku/edit/${req.params.id}` : '/buku/tambah';
+            return res.redirect(`${tujuan}?notif=${pesan}&alert=warning`);
+            }
+
+
             let ubah = await m_buku.update(req);
             if (!ubah || ubah.affectedRows === 0) {
                 let pesan = encodeURIComponent('Data buku tidak berubah atau tidak ditemukan');

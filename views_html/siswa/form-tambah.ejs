@@ -8,15 +8,18 @@
 <form action="/siswa/proses-insert" method="POST" class="col-md-6">
     <div class="mb-3">
         <label class="form-label">NIS</label>
-        <input type="text" name="form_nis" class="form-control" required placeholder="Contoh: 2026003">
+        <input type="text" name="form_nis" class="form-control" required placeholder="Contoh: 2026003" oninvalid="this.setCustomValidity('NIS wajib diisi.')"
+            oninput="this.setCustomValidity('')">
     </div>
     <div class="mb-3">
         <label class="form-label">Nama Siswa</label>
-        <input type="text" name="form_nama_siswa" class="form-control" required placeholder="Contoh: Raka Pratama">
+        <input type="text" name="form_nama_siswa" class="form-control" required placeholder="Contoh: Raka Pratama" oninvalid="this.setCustomValidity('Nama Siswa wajib diisi.')"
+            oninput="this.setCustomValidity('')">
     </div>
     <div class="mb-3">
         <label class="form-label">Kelas</label>
-        <input type="text" name="form_kelas" class="form-control" required placeholder="Contoh: X IPA 2">
+        <input type="text" name="form_kelas" class="form-control" required placeholder="Contoh: X IPA 2" oninvalid="this.setCustomValidity('Kelas wajib diisi.')"
+            oninput="this.setCustomValidity('')">
     </div>
     <div class="mb-3">
         <label class="form-label">No. HP</label>

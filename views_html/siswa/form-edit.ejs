@@ -8,15 +8,18 @@
 <form action="/siswa/proses-update/<%= siswa.id %>" method="POST" class="col-md-6">
     <div class="mb-3">
         <label class="form-label">NIS</label>
-        <input type="text" name="form_nis" class="form-control" value="<%= siswa.nis %>" required>
+        <input type="text" name="form_nis" class="form-control" value="<%= siswa.nis %>" required oninvalid="this.setCustomValidity('NIS wajib diisi.')"
+            oninput="this.setCustomValidity('')">
     </div>
     <div class="mb-3">
         <label class="form-label">Nama Siswa</label>
-        <input type="text" name="form_nama_siswa" class="form-control" value="<%= siswa.nama_siswa %>" required>
+        <input type="text" name="form_nama_siswa" class="form-control" value="<%= siswa.nama_siswa %>" required oninvalid="this.setCustomValidity('Nama Siswa wajib diisi.')"
+            oninput="this.setCustomValidity('')">
     </div>
     <div class="mb-3">
         <label class="form-label">Kelas</label>
-        <input type="text" name="form_kelas" class="form-control" value="<%= siswa.kelas %>" required>
+        <input type="text" name="form_kelas" class="form-control" value="<%= siswa.kelas %>" required oninvalid="this.setCustomValidity('Kelas wajib diisi.')"
+            oninput="this.setCustomValidity('')">
     </div>
     <div class="mb-3">
         <label class="form-label">No. HP</label>

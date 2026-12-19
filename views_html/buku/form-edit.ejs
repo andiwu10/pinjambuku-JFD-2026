@@ -8,15 +8,18 @@
 <form action="/buku/proses-update/<%= buku.id %>" method="POST" class="col-md-6">
     <div class="mb-3">
         <label class="form-label">Kode Buku</label>
-        <input type="text" name="form_kode_buku" class="form-control" value="<%= buku.kode_buku %>" required>
+        <input type="text" name="form_kode_buku" class="form-control" value="<%= buku.kode_buku %>" required oninvalid="this.setCustomValidity('Kode buku wajib diisi.')"
+            oninput="this.setCustomValidity('')">
     </div>
     <div class="mb-3">
-        <label class="form-label">Judul Buku</label>
-        <input type="text" name="form_judul_buku" class="form-control" value="<%= buku.judul_buku %>" required>
+        <label class="form-label">Judulgfgh Buku</label>
+        <input type="text" name="form_judul_buku" class="form-control" value="<%= buku.judul_buku %>" required oninvalid="this.setCustomValidity('Judul buku wajib diisi.')"
+            oninput="this.setCustomValidity('')">
     </div>
     <div class="mb-3">
         <label class="form-label">Stok</label>
-        <input type="number" name="form_stok" class="form-control" min="0" value="<%= buku.stok %>" required>
+        <input type="number" name="form_stok" class="form-control" min="0" value="<%= buku.stok %>" required oninvalid="this.setCustomValidity('Stok buku minimal 1 dan tidak boleh 0.')"
+        oninput="this.setCustomValidity('')">
     </div>
     <button type="submit" class="btn btn-primary">Update</button>
 </form>

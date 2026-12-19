@@ -2,16 +2,7 @@
 
 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
     <h1 class="h2">Dashboard</h1>
-    <div class="text-muted small">
-        Login sebagai:
-        <strong>
-            <% if (req.session && req.session.user && req.session.user[0]) { %>
-                <%= req.session.user[0].nama %>
-            <% } else { %>
-                Petugas
-            <% } %>
-        </strong>
-    </div>
+    
 </div>
 
 <% if (req.query.notif) { %>
